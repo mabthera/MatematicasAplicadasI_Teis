@@ -1,0 +1,566 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="UD 3.5 · Sesión 2. Clasificar y resolver sistemas 3×3 por Gauss e interpretar la intersección de tres planos."><title>UD 3.5 · Sesión 2 · Clasificar sistemas 3×3 por Gauss</title><style>
+    :root {
+      color-scheme: light;
+      --navy:#123e64; --blue:#176b9a; --blue-soft:#eaf5fb;
+      --ink:#17232e; --muted:#536573; --paper:#fff; --bg:#edf3f6; --line:#cad7df;
+      --learn:#8e3159; --learn-bg:#fbeaf2; --understand:#176b9a; --understand-bg:#e9f5fb;
+      --method:#6546a6; --method-bg:#f1edfb; --example:#187052; --example-bg:#e9f7f0;
+      --warning:#9a5b13; --warning-bg:#fff4df; --danger:#923e36; --success:#216647; --primary:#176b9a;
+      --side:18.5rem;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:1rem}
+    body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit} button{cursor:pointer} a{color:var(--blue)}
+    button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #efb94f;outline-offset:3px}
+    sup,sub{line-height:0}.math{display:inline-block;padding:.04rem .28rem;color:#172a39;background:#f0f4f6;border-radius:.25rem;font:1.05em/1.45 "Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+    .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    .skip{position:fixed;z-index:100;top:.5rem;left:.5rem;padding:.5rem .7rem;color:#fff;background:var(--navy);border-radius:.4rem;transform:translateY(-150%)}.skip:focus{transform:none}
+
+    .sidebar{position:fixed;z-index:30;inset:0 auto 0 0;width:var(--side);padding:1.15rem 1rem 2rem;overflow:auto;color:#fff;background:linear-gradient(180deg,#103653,#174f77 68%,#123e64);box-shadow:8px 0 24px #0a26392c;transition:transform .25s ease}
+    .brand{padding:.2rem 3rem 1rem .25rem;border-bottom:1px solid #ffffff38}.brand strong{display:block;font-size:1.08rem}.brand span{color:#cbe5f3;font-size:.85rem}
+    nav{margin-top:.9rem}.nav-label{margin:1rem .45rem .35rem;color:#b9d7e9;font-size:.72rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+    nav a{display:flex;gap:.6rem;margin:.12rem 0;padding:.48rem .55rem;color:#eff9fe;border-left:3px solid transparent;border-radius:.35rem;text-decoration:none;font-size:.9rem;line-height:1.3}
+    nav a:hover,nav a[aria-current="true"]{background:#ffffff1f;border-left-color:#f1c76e}.nav-no{min-width:1.25rem;color:#9ed2ef;font-weight:900}
+    .side-actions{display:grid;gap:.45rem;margin-top:1.2rem}
+    .hero .ud2-index-link{position:absolute;top:1rem;right:1rem;z-index:2;display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .68rem;color:#fff;background:rgba(8,42,66,.2);border:1px solid rgba(255,255,255,.6);border-radius:999px;font-size:.84rem;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .15s ease,color .15s ease}
+    .hero .ud2-index-link:hover,.hero .ud2-index-link:focus-visible{color:#123e64;background:#fff;outline:none}
+    .hero .ud2-index-link:focus-visible{box-shadow:0 0 0 3px #f0b65a}
+    @media(max-width:520px){.hero .ud2-index-link{top:.75rem;right:.75rem}.hero .ud2-index-link span:last-child{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+    @media print{.ud2-index-link{display:none!important}}.side-actions button{padding:.45rem .6rem;color:#fff;background:transparent;border:1px solid #ffffff6b;border-radius:.45rem;text-align:left}.side-actions button:hover{background:#ffffff1e}
+    #nav-toggle{position:fixed;z-index:40;top:.8rem;left:calc(var(--side) - 3.35rem);display:grid;place-items:center;width:2.6rem;height:2.6rem;padding:0;color:#fff;background:#174f77;border:1px solid #ffffff73;border-radius:.55rem;box-shadow:0 4px 14px #08223440;transition:left .25s ease}
+    #nav-toggle:hover{background:#0d304a}.open-icon{display:none}.close-icon,.open-icon{font-size:1.3rem;line-height:1}
+    #scrim{display:none}body.nav-collapsed .sidebar{transform:translateX(-103%)}body.nav-collapsed #nav-toggle{left:.8rem}body.nav-collapsed .close-icon{display:none}body.nav-collapsed .open-icon{display:block}
+    main{width:min(1000px,calc(100% - var(--side) - 2.5rem));margin-left:max(calc(var(--side) + 1.25rem),calc((100vw - 1000px + var(--side))/2));padding:1.35rem 0 3rem;transition:width .25s ease,margin .25s ease}
+    body.nav-collapsed main{width:min(1000px,calc(100% - 2rem));margin-inline:auto}
+
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.5rem,5vw,3.5rem);color:#fff;background:linear-gradient(135deg,#123e64,#176b9a 72%,#2787aa);border-radius:1.05rem;box-shadow:0 9px 28px #1935491a}
+    .hero:after{position:absolute;z-index:-1;right:-5rem;bottom:-7rem;width:22rem;height:22rem;content:"";border:3rem solid #ffffff12;border-radius:50%}
+    .eyebrow{margin:0;font-size:.82rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;opacity:.9}.hero h1{max-width:760px;margin:.35rem 0 .65rem;font-size:clamp(2rem,5.4vw,3.75rem);line-height:1.03}.lead{max-width:740px;margin:0;color:#e6f5fc;font-size:clamp(1.03rem,2vw,1.2rem)}
+    .intro,.topic,.sources{margin-top:1rem;background:#fff;border:1px solid var(--line);border-radius:.85rem;box-shadow:0 4px 18px #203e5212}.intro,.sources{padding:clamp(1rem,3vw,1.55rem)}
+    h2,h3,h4{color:var(--navy);line-height:1.22}h2{font-size:clamp(1.35rem,3vw,1.85rem)}h3{margin:1.2rem 0 .4rem;font-size:1.15rem}h4{margin:.25rem 0;font-size:1rem}p{margin:.52rem 0}ul,ol{margin:.4rem 0 .7rem;padding-left:1.35rem}li+li{margin-top:.26rem}
+    .legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin-top:1rem}.legend div{padding:.75rem;border:1px solid;border-radius:.65rem}.legend strong{display:block}.learn-key{color:var(--learn);background:var(--learn-bg);border-color:#eabbd0!important}.understand-key{color:var(--understand);background:var(--understand-bg);border-color:#b7dcea!important}.method-key{color:var(--method);background:var(--method-bg);border-color:#d5c9ef!important}.example-key{color:var(--example);background:var(--example-bg);border-color:#bae0ce!important}.warning-key{color:var(--warning);background:var(--warning-bg);border-color:#e9cc91!important}
+    details.topic{overflow:clip}details.topic>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.85rem;min-height:4.8rem;padding:.8rem 1rem;cursor:pointer;list-style:none;border-left:.38rem solid var(--blue)}details.topic>summary::-webkit-details-marker{display:none}details.topic>summary:hover{background:#f7fafb}details.topic[open]>summary{background:var(--blue-soft);border-bottom:1px solid var(--line)}
+    .chapter-no{display:grid;place-items:center;width:2.55rem;height:2.55rem;color:#fff;background:var(--blue);border-radius:.62rem;font-weight:900}.summary-title strong{display:block;color:var(--navy);font-size:1.14rem}.summary-title span{color:var(--muted);font-size:.88rem}.chevron{color:var(--blue);font-size:1.3rem;transition:transform .2s ease}details[open]>summary .chevron{transform:rotate(180deg)}.topic-body{padding:.35rem clamp(1rem,3vw,1.5rem) 1.4rem}.topic-intro{max-width:800px;color:var(--muted);font-size:1.02rem}
+    .cards{position:relative;display:grid;grid-template-columns:1fr;gap:1rem;margin:1.2rem 0 1.25rem;padding-left:1.15rem}
+    .cards:before{position:absolute;top:1.15rem;bottom:1.15rem;left:.32rem;width:3px;content:"";background:linear-gradient(180deg,#176b9a 0%,#8e3159 25%,#6546a6 50%,#187052 75%,#9a5b13 100%);border-radius:99px;opacity:.55}
+    .card{position:relative;z-index:1;overflow:hidden;padding:1.15rem 1.25rem 1.25rem 1.35rem;border:1px solid;border-left-width:6px;border-radius:.9rem;box-shadow:0 5px 16px #17344b14;transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #17344b1c}
+    .card:after{position:absolute;top:-2.5rem;right:-2.2rem;width:7rem;height:7rem;content:"";border:1.15rem solid currentColor;border-radius:50%;opacity:.045;pointer-events:none}
+    .card-label{position:relative;z-index:1;display:inline-flex;align-items:center;margin:0 0 .75rem;padding:.34rem .78rem;color:#fff!important;border:0;border-radius:.4rem;background:var(--primary);box-shadow:0 2px 5px #102c401a;font-size:.76rem;font-weight:900;letter-spacing:.035em}
+    .card.learn{background:var(--learn-bg);border-color:#e8b8ce;border-left-color:var(--learn);color:#702344}.card.learn .card-label{background:var(--learn)}.card.learn h3,.card.learn h4{color:var(--learn)}
+    .card.understand{background:var(--understand-bg);border-color:#b7dce9;border-left-color:var(--understand);color:#164c69}.card.understand .card-label{background:var(--understand)}.card.understand h3,.card.understand h4{color:var(--understand)}
+    .card.method{background:var(--method-bg);border-color:#d3c7ed;border-left-color:var(--method);color:#4c367f}.card.method .card-label{background:var(--method)}.card.method h3,.card.method h4{color:var(--method)}
+    .card.example{background:var(--example-bg);border-color:#b9dec9;border-left-color:var(--example);color:#155c43}.card.example .card-label{background:var(--example)}.card.example h3,.card.example h4{color:var(--example)}
+    .card.warning{background:var(--warning-bg);border-color:#e9cc91;border-left-color:var(--warning);color:#75470f}.card.warning .card-label{background:var(--warning)}.card.warning h3,.card.warning h4{color:var(--warning)}
+    .card h3{position:relative;margin:.05rem 0 .7rem;padding-bottom:.62rem;border-bottom:1px solid #17344b24;font-size:1.2rem}
+    .card p{max-width:75ch;line-height:1.66}.card p+p{margin-top:.65rem}.card strong,.guided strong{font-weight:800}
+
+    .steps{counter-reset:step;padding:0;list-style:none}.steps li{position:relative;min-height:2rem;margin:.55rem 0;padding:.45rem .65rem .45rem 2.65rem;background:#ffffffa8;border:1px solid #d8d0ed;border-radius:.55rem}.steps li:before{position:absolute;left:.45rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:1.75rem;height:1.75rem;color:#fff;background:var(--method);border-radius:50%;counter-increment:step;content:counter(step);font-size:.82rem;font-weight:850;box-shadow:0 2px 5px #39236c26}
+    .check-list{display:grid;gap:.48rem;margin:.8rem 0;padding:0;list-style:none}.check-list li{position:relative;padding:.55rem .65rem .55rem 2rem;background:#ffffffb8;border:1px solid #ecd7aa;border-radius:.55rem;box-shadow:0 2px 6px #77551b0b}.check-list li:before{position:absolute;left:.65rem;top:.55rem;content:"✓";color:var(--success);font-weight:950}
+    .worked-example{margin:.8rem 0 0;padding:1rem;background:#fff;border:1px solid #b9dec9;border-radius:.6rem}.worked-example .problem{margin:0 0 .7rem;font-size:1.05rem}.worked-steps{margin:0;padding:0;list-style:none;counter-reset:worked}.worked-steps li{position:relative;margin:.55rem 0;padding:.55rem .65rem .55rem 2.7rem;background:#f4faf6;border-radius:.45rem;counter-increment:worked}.worked-steps li:before{content:counter(worked);position:absolute;left:.65rem;top:.55rem;display:grid;place-items:center;width:1.5rem;height:1.5rem;color:#fff;background:#187052;border-radius:50%;font-size:.8rem;font-weight:800}.worked-steps strong{display:block;color:#155d44}.worked-answer{margin:.8rem 0 0;padding:.7rem .85rem;color:#154c35;background:#dff3e8;border-left:4px solid #187052;border-radius:.35rem}
+
+    .sys{display:grid;gap:.22rem;margin:.45rem 0;padding:.5rem .8rem;background:#f4f7fa;border:1px solid #d5e1e8;border-left:4px solid var(--navy);border-radius:.55rem .45rem .45rem .55rem;font:600 1.02rem/1.45 "Cambria Math",Cambria,Georgia,serif;max-width:540px}
+    .sys-row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:baseline}
+    .eq-tag{display:inline-block;min-width:2.3rem;color:var(--navy);font:800 .78rem/1 system-ui,sans-serif;opacity:.85}
+    .op-note{margin-left:auto;padding:.1rem .45rem;background:#eaf3f9;border-radius:.3rem;color:var(--blue);font:750 .78rem/1.3 system-ui,sans-serif}
+
+    .calc-lines{display:grid;gap:.35rem;margin:.7rem 0 1rem}.calc-line{display:block;width:100%;padding:.45rem .65rem;background:#fff;border-left:3px solid #8fc5aa;border-radius:.25rem;color:#173b30;overflow-wrap:anywhere;font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.02em}
+    .card.example.guided,.card.example.solution-steps{background:var(--example-bg);border:1px solid #b9dec9;border-left:6px solid var(--example);border-radius:.68rem;color:#155c43}.card.example.guided{padding:1rem 1.15rem}.card.example.solution-steps{margin-top:.65rem;padding:.8rem 1rem}.card.example.guided .card-label,.card.example.solution-steps .card-label{display:table;margin:0 0 .8rem;padding:.35rem .65rem;color:#fff;background:var(--example);border-radius:.35rem;font-size:.72rem;font-weight:900;letter-spacing:.04em}.card.example.guided .calc-line,.card.example.solution-steps .calc-line{background:#fff;border-left-color:#8fc5aa;margin:.35rem 0}.card.example.solution-steps .calc-line:last-child{font-weight:700;border-left-color:#187052}
+    .practice-item{margin:.65rem 0;padding:.8rem;background:#f7f9fa;border:1px solid #dce5ea;border-radius:.5rem}.practice-item details{margin-top:.45rem}.practice-item summary{cursor:pointer;color:#176b9a;font-weight:700}
+
+    #practica>summary{border-left-color:var(--method)}#practica .chapter-no{background:var(--method)}
+    .quiz-content{display:grid;gap:.7rem;padding:.8rem}.question{padding:.8rem .85rem;background:#fff;border:1px solid #dce4e9;border-radius:.6rem}.question.correct{border-color:#79bd9e;box-shadow:inset 4px 0 var(--success)}.question.incorrect{border-color:#d59a94;box-shadow:inset 4px 0 var(--danger)}.question>p{margin-top:0;font-weight:760}.options{display:grid;gap:.32rem}.option{display:flex;align-items:flex-start;gap:.5rem;padding:.38rem .45rem;border-radius:.38rem}.option:hover{background:#f4f7f9}.option input{margin-top:.28rem;accent-color:var(--method)}.check-one{margin-top:.65rem;padding:.36rem .62rem;color:var(--method);background:#fff;border:1px solid #a58fcf;border-radius:.4rem;font-weight:740}.check-one:hover{color:#fff;background:var(--method)}.feedback{display:none;margin-top:.65rem;padding:.5rem .6rem;border-radius:.42rem;font-size:.91rem;white-space:normal}.question.correct .feedback{display:block;color:#154c35;background:#e5f5ed}.question.incorrect .feedback{display:block;color:#752f29;background:#fbeae8}
+    .session-navigation{display:flex;justify-content:space-between;gap:.7rem;margin:1rem 0}.page-nav{padding:.55rem .8rem;color:#123e64;background:#fff;border:1px solid #8caabd;border-radius:.5rem;text-decoration:none;font-weight:750}.page-nav.primary{color:#fff;background:#123e64}
+
+    .app-footer{display:flex;justify-content:center;overflow-x:auto;text-align:center;margin-top:18px;padding:4px 18px 10px;color:var(--muted);font-family:"Segoe UI",Arial,sans-serif}
+    .footer-meta{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.2vw,10px);flex-wrap:nowrap;font-size:clamp(0.72rem,2vw,0.94rem);line-height:1.55;white-space:nowrap}
+    .footer-separator{color:rgba(88,101,106,0.55);font-weight:700}
+    .footer-highlight{display:inline-block;font-weight:800;color:var(--ink);background:rgba(28,77,127,0.1);border-radius:999px;padding:2px 10px;text-decoration:none}
+    a.footer-highlight:hover,a.footer-highlight:focus-visible{background:rgba(28,77,127,0.16);outline:none}
+
+    @media(max-width:920px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:820px){main,body.nav-collapsed main{width:min(100% - 1rem,720px);margin-inline:auto;padding-top:.55rem}.sidebar{width:min(var(--side),88vw);transform:translateX(-103%)}#nav-toggle,body.nav-collapsed #nav-toggle{left:.75rem}#nav-toggle .close-icon{display:none}#nav-toggle .open-icon{display:block}body.nav-open .sidebar{transform:none}body.nav-open #nav-toggle{left:min(calc(var(--side) - 3.25rem),calc(88vw - 3.25rem))}body.nav-open #nav-toggle .close-icon{display:block}body.nav-open #nav-toggle .open-icon{display:none}body.nav-open #scrim{position:fixed;z-index:20;inset:0;display:block;width:100%;height:100%;padding:0;background:#0a1c297a;border:0}}
+    @media(max-width:520px){body{font-size:15px}.hero{padding:3.6rem 1rem 1.3rem;border-radius:.72rem}.legend{grid-template-columns:1fr}details.topic>summary{grid-template-columns:auto 1fr;padding:.7rem}.chevron{display:none}.chapter-no{width:2.25rem;height:2.25rem}.cards{padding-left:.75rem}.cards:before{left:.08rem}.card{padding:1rem}.card-label{max-width:100%}.footer-meta{flex-wrap:wrap;white-space:normal}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    @media print{body{background:#fff;font-size:10.5pt}.sidebar,#nav-toggle,#scrim,.check-one{display:none!important}main,body.nav-collapsed main{width:100%;margin:0;padding:0}.hero{color:#111;background:#fff;border:2px solid var(--navy);box-shadow:none}.hero .lead{color:#333}.intro,.topic{box-shadow:none;break-inside:avoid}details.topic:not([open])>.topic-body{display:block!important}.question{break-inside:avoid}.cards{padding-left:0}.cards:before,.card:after{display:none}.card{box-shadow:none}}
+    .plane-figure{margin:.75rem 0 0}.plane-plot{display:block;width:min(100%,25rem);height:auto;margin-inline:auto}
+    .plot-mark{fill:#132c3d;stroke:#fff;stroke-width:3px;paint-order:stroke;font:700 12px system-ui,sans-serif}
+    .plot-axis{fill:#536573;font:600 11px system-ui,sans-serif}
+    .plane-figure figcaption{margin:.55rem 0 0;text-align:center;font-size:.92rem}
+    .plane-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;margin-top:.55rem;font-size:.88rem}
+    .plane-key span::before{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;border:1px solid currentColor;border-radius:.15rem;vertical-align:-.05rem;content:""}
+    .plane-key .plane-one{color:#176b9a}.plane-key .plane-two{color:#80501a}.plane-key .plane-three{color:#6546a6}
+    @media print{.plane-figure{break-inside:avoid}.plane-plot{max-width:85mm}}
+  </style></head><body><a class="skip" href="#contenido">Saltar al contenido</a><button id="scrim" type="button" aria-label="Cerrar el índice"></button>
+  <aside class="sidebar" id="sidebar" aria-label="Índice de la sesión">
+    <div class="brand"><strong>UD 3.5 · Sesión 2</strong><span>Clasificación de sistemas</span></div>
+    <nav id="toc">
+      <p class="nav-label">Orientación</p>
+      <a href="#inicio"><span class="nav-no">⌂</span><span>Cómo trabajar</span></a>
+      <p class="nav-label">Teoría necesaria</p>
+      <a href="#algoritmo"><span class="nav-no">1</span><span>Tres planos, tres tipos de sistemas</span></a>
+      <a href="#estrategias"><span class="nav-no">2</span><span>Identificar el tipo con Gauss</span></a>
+      <a href="#practica-guiada"><span class="nav-no">3</span><span>Tres ejemplos guiados</span></a>
+      <p class="nav-label">Comprueba</p>
+      <a href="#practica"><span class="nav-no">✓</span><span>Autocomprobación</span></a>
+    </nav>
+    <div class="side-actions">
+      <button id="expand-side" type="button">Abrir todas las secciones</button>
+      <button id="collapse-side" type="button">Cerrar todas las secciones</button>
+    </div>
+  </aside>
+  <button id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Ocultar el índice"><span class="close-icon" aria-hidden="true">×</span><span class="open-icon" aria-hidden="true">☰</span></button>
+  <main id="contenido">
+    <header class="hero">
+      <a class="ud2-index-link" href="index.html" aria-label="Volver al menú de la unidad"><span aria-hidden="true">←</span><span>Menú de la unidad</span></a>
+      <p class="eyebrow">UD 3.5 · Método de Gauss · Sesión 2</p>
+      <h1>Clasificar sistemas 3×3 por Gauss</h1>
+      <p class="lead">Interpreta las soluciones como la intersección de tres planos y usa Gauss para averiguar si hay una, infinitas o ninguna.</p>
+    </header>
+
+    <section class="intro" id="inicio">
+      <h2>Cómo trabajar en esta sesión</h2>
+      <div class="legend">
+        <div class="understand-key"><strong>Comprende</strong>La idea central.</div>
+        <div class="learn-key"><strong>Aprende</strong>Las reglas que necesitas.</div>
+        <div class="method-key"><strong>Procedimiento</strong>Los pasos para resolver.</div>
+        <div class="example-key"><strong>Ejemplo</strong>Un modelo resuelto.</div>
+        <div class="warning-key"><strong>Comprueba</strong>Revisa y practica.</div>
+      </div>
+    </section>
+
+    <details class="topic" id="algoritmo" open>
+      <summary><span class="chapter-no">1</span><span class="summary-title"><strong>Tres planos, tres tipos de sistemas</strong><span>Una solución debe pertenecer a los tres planos a la vez.</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+      <div class="topic-body">
+        <p class="topic-intro">En el espacio, una ecuación lineal <span class="math">ax + by + cz = d</span> representa un <strong>plano</strong> si al menos uno de los coeficientes <span class="math">a, b, c</span> es distinto de cero. Cada terna <span class="math">(x, y, z)</span> que cumple la ecuación es un punto de ese plano. Resolver el sistema consiste en hallar los puntos que cumplen <strong>las tres ecuaciones simultáneamente</strong>.</p>
+        <div class="cards">
+          <article class="card understand">
+            <span class="card-label">Compatible determinado · SCD</span>
+            <h3>Una única solución</h3>
+            <p>Los tres planos tienen un único punto en común. Las coordenadas de ese punto son la solución del sistema.</p>
+            <figure class="plane-figure">
+              <svg class="plane-plot" viewBox="0 0 368 230" role="img" aria-labelledby="determinado-titulo determinado-descripcion" xmlns="http://www.w3.org/2000/svg">
+              <title id="determinado-titulo">Tres planos con un único punto común</title><desc id="determinado-descripcion">Los planos se cortan dos a dos. Las rectas de corte concurren en el punto (1, 1, 1), destacado en el dibujo.</desc>
+              <rect x="1" y="1" width="366" height="228" rx="8" fill="#fff" stroke="#cad7df"/>
+              <g transform="translate(29.44 18.4) scale(.84)">
+              <polygon points="220.8,237.1 287.6,55.8 138.6,-8.0 71.8,173.2" fill="#176b9a" fill-opacity=".19" stroke="#176b9a" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 239.0,187.6 L 90.0,123.8" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 254.2,146.4 L 105.2,82.6" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 269.4,105.2 L 120.4,41.4" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 183.6,221.1 L 250.3,39.8" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 146.3,205.2 L 213.1,23.9" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 109.1,189.2 L 175.9,7.9" stroke="#176b9a" stroke-opacity=".27"/>
+              <polygon points="216.2,196.9 303.9,71.7 158.0,50.8 70.3,176.1" fill="#6546a6" fill-opacity=".19" stroke="#6546a6" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 240.2,162.8 L 94.2,141.9" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 260.1,134.3 L 114.1,113.5" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 280.0,105.8 L 134.1,85.0" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 179.8,191.7 L 267.4,66.5" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 143.3,186.5 L 231.0,61.2" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 106.8,181.3 L 194.5,56.0" stroke="#6546a6" stroke-opacity=".27"/>
+              <polygon points="208.2,192.7 275.0,11.4 185.6,41.2 118.8,222.5" fill="#9a5b13" fill-opacity=".19" stroke="#9a5b13" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 226.4,143.3 L 137.0,173.1" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 241.6,102.1 L 152.2,131.9" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 256.8,60.9 L 167.4,90.7" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 185.8,200.2 L 252.6,18.9" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 163.5,207.6 L 230.3,26.3" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 141.1,215.1 L 207.9,33.8" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 208.7,69.7 L 174.5,162.4" stroke="#465a68" stroke-opacity=".67" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M 230.8,96.0 L 144.6,145.3" stroke="#465a68" stroke-opacity=".67" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M 195.1,156.6 L 187.3,93.9" stroke="#465a68" stroke-opacity=".67" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="190.4" cy="119.1" r="5.6" fill="#132c3d" stroke="#fff" stroke-width="2"/>
+              <text x="200.4" y="112.1" class="plot-mark">(1, 1, 1)</text>
+              </g>
+              <path d="M 61.0,187.0 L 46.7,195.2" stroke="#536573" stroke-width="1.3"/><text x="43.3" y="201.1" text-anchor="middle" class="plot-axis">x</text>
+              <path d="M 61.0,187.0 L 89.6,191.1" stroke="#536573" stroke-width="1.3"/><text x="96.5" y="196.1" text-anchor="middle" class="plot-axis">y</text>
+              <path d="M 61.0,187.0 L 61.0,156.3" stroke="#536573" stroke-width="1.3"/><text x="61.0" y="153.0" text-anchor="middle" class="plot-axis">z</text>
+              </svg>
+              <figcaption>Las rectas de corte de cada par pasan por el mismo punto.</figcaption>
+              <div class="plane-key"><span class="plane-one">Plano 1</span><span class="plane-two">Plano 2</span><span class="plane-three">Plano 3</span></div>
+            </figure>
+          </article>
+
+          <article class="card understand">
+            <span class="card-label">Compatible indeterminado · SCI</span>
+            <h3>Infinitas soluciones</h3>
+            <p>En el dibujo, los tres planos comparten una recta. Cada punto de esa recta es una solución. También hay infinitas soluciones si los tres planos coinciden y comparten el plano entero.</p>
+            <figure class="plane-figure">
+              <svg class="plane-plot" viewBox="0 0 368 230" role="img" aria-labelledby="indeterminado-titulo indeterminado-descripcion" xmlns="http://www.w3.org/2000/svg">
+              <title id="indeterminado-titulo">Tres planos con una recta común</title><desc id="indeterminado-descripcion">Los tres planos contienen la misma recta, marcada con un trazo oscuro continuo.</desc>
+              <rect x="1" y="1" width="366" height="228" rx="8" fill="#fff" stroke="#cad7df"/>
+              <g transform="translate(29.44 18.4) scale(.84)">
+              <polygon points="230.0,220.2 296.8,38.9 150.8,18.1 84.1,199.3" fill="#6546a6" fill-opacity=".19" stroke="#6546a6" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 248.2,170.7 L 102.3,149.9" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 263.4,129.5 L 117.5,108.7" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 278.6,88.3 L 132.6,67.5" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 193.5,215.0 L 260.3,33.7" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 157.0,209.8 L 223.8,28.5" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 120.6,204.5 L 187.3,23.3" stroke="#6546a6" stroke-opacity=".27"/>
+              <polygon points="220.8,237.1 287.6,55.8 138.6,-8.0 71.8,173.2" fill="#176b9a" fill-opacity=".19" stroke="#176b9a" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 239.0,187.6 L 90.0,123.8" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 254.2,146.4 L 105.2,82.6" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 269.4,105.2 L 120.4,41.4" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 183.6,221.1 L 250.3,39.8" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 146.3,205.2 L 213.1,23.9" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 109.1,189.2 L 175.9,7.9" stroke="#176b9a" stroke-opacity=".27"/>
+              <polygon points="208.2,192.7 275.0,11.4 185.6,41.2 118.8,222.5" fill="#9a5b13" fill-opacity=".19" stroke="#9a5b13" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 226.4,143.3 L 137.0,173.1" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 241.6,102.1 L 152.2,131.9" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 256.8,60.9 L 167.4,90.7" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 185.8,200.2 L 252.6,18.9" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 163.5,207.6 L 230.3,26.3" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 141.1,215.1 L 207.9,33.8" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 219.3,40.8 L 161.6,197.4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 219.3,40.8 L 161.6,197.4" stroke="#132c3d" stroke-width="3.2" stroke-linecap="round"/>
+              <text x="194.4" y="109.1" class="plot-mark">Recta común</text>
+              </g>
+              <path d="M 61.0,187.0 L 46.7,195.2" stroke="#536573" stroke-width="1.3"/><text x="43.3" y="201.1" text-anchor="middle" class="plot-axis">x</text>
+              <path d="M 61.0,187.0 L 89.6,191.1" stroke="#536573" stroke-width="1.3"/><text x="96.5" y="196.1" text-anchor="middle" class="plot-axis">y</text>
+              <path d="M 61.0,187.0 L 61.0,156.3" stroke="#536573" stroke-width="1.3"/><text x="61.0" y="153.0" text-anchor="middle" class="plot-axis">z</text>
+              </svg>
+              <figcaption>La línea oscura es la recta que pertenece a los tres planos.</figcaption>
+              <div class="plane-key"><span class="plane-one">Plano 1</span><span class="plane-two">Plano 2</span><span class="plane-three">Plano 3</span></div>
+            </figure>
+          </article>
+
+          <article class="card understand">
+            <span class="card-label">Incompatible · SI</span>
+            <h3>Ninguna solución</h3>
+            <p>Los tres planos carecen de un punto común. Esto puede ocurrir cuando hay dos planos paralelos distintos. En el caso dibujado, cada par sí se corta, pero las tres rectas de corte son paralelas y distintas.</p>
+            <figure class="plane-figure">
+              <svg class="plane-plot" viewBox="0 0 368 230" role="img" aria-labelledby="incompatible-titulo incompatible-descripcion" xmlns="http://www.w3.org/2000/svg">
+              <title id="incompatible-titulo">Tres planos sin intersección común</title><desc id="incompatible-descripcion">Cada par de planos se corta en una recta. Las tres rectas son paralelas y distintas, marcadas a trazos.</desc>
+              <rect x="1" y="1" width="366" height="228" rx="8" fill="#fff" stroke="#cad7df"/>
+              <g transform="translate(29.44 18.4) scale(.84)">
+              <polygon points="220.8,237.1 287.6,55.8 138.6,-8.0 71.8,173.2" fill="#176b9a" fill-opacity=".19" stroke="#176b9a" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 239.0,187.6 L 90.0,123.8" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 254.2,146.4 L 105.2,82.6" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 269.4,105.2 L 120.4,41.4" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 183.6,221.1 L 250.3,39.8" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 146.3,205.2 L 213.1,23.9" stroke="#176b9a" stroke-opacity=".27"/>
+              <path d="M 109.1,189.2 L 175.9,7.9" stroke="#176b9a" stroke-opacity=".27"/>
+              <polygon points="208.2,192.7 275.0,11.4 185.6,41.2 118.8,222.5" fill="#9a5b13" fill-opacity=".19" stroke="#9a5b13" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 226.4,143.3 L 137.0,173.1" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 241.6,102.1 L 152.2,131.9" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 256.8,60.9 L 167.4,90.7" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 185.8,200.2 L 252.6,18.9" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 163.5,207.6 L 230.3,26.3" stroke="#9a5b13" stroke-opacity=".27"/>
+              <path d="M 141.1,215.1 L 207.9,33.8" stroke="#9a5b13" stroke-opacity=".27"/>
+              <polygon points="219.3,203.3 286.1,22.0 140.1,1.2 73.3,182.5" fill="#6546a6" fill-opacity=".19" stroke="#6546a6" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M 237.5,153.9 L 91.5,133.0" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 252.7,112.7 L 106.7,91.8" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 267.9,71.5 L 121.9,50.6" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 182.8,198.1 L 249.6,16.8" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 146.3,192.9 L 213.1,11.6" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 109.8,187.7 L 176.6,6.4" stroke="#6546a6" stroke-opacity=".27"/>
+              <path d="M 216.2,49.1 L 164.6,189.2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 216.2,49.1 L 164.6,189.2" stroke="#132c3d" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="5 4"/>
+              <path d="M 162.6,26.1 L 111.0,166.2" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 162.6,26.1 L 111.0,166.2" stroke="#132c3d" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="5 4"/>
+              <path d="M 196.8,178.4 L 248.4,38.3" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 196.8,178.4 L 248.4,38.3" stroke="#132c3d" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="5 4"/>
+              </g>
+              <path d="M 61.0,187.0 L 46.7,195.2" stroke="#536573" stroke-width="1.3"/><text x="43.3" y="201.1" text-anchor="middle" class="plot-axis">x</text>
+              <path d="M 61.0,187.0 L 89.6,191.1" stroke="#536573" stroke-width="1.3"/><text x="96.5" y="196.1" text-anchor="middle" class="plot-axis">y</text>
+              <path d="M 61.0,187.0 L 61.0,156.3" stroke="#536573" stroke-width="1.3"/><text x="61.0" y="153.0" text-anchor="middle" class="plot-axis">z</text>
+              </svg>
+              <figcaption>Las líneas a trazos marcan tres cortes por parejas. Ningún punto pertenece a los tres planos.</figcaption>
+              <div class="plane-key"><span class="plane-one">Plano 1</span><span class="plane-two">Plano 2</span><span class="plane-three">Plano 3</span></div>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </details>
+
+    <details class="topic" id="estrategias" open>
+      <summary><span class="chapter-no">2</span><span class="summary-title"><strong>Cómo identificar el tipo con Gauss</strong><span>Busca contradicciones y cuenta las incógnitas con pivote.</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+      <div class="topic-body">
+        <p class="topic-intro">Gauss transforma las ecuaciones conservando las soluciones comunes. Cada ecuación transformada puede representar un plano distinto del inicial. La intersección de todo el sistema sigue siendo la misma.</p>
+        <div class="cards">
+          <article class="card learn">
+            <span class="card-label">Aprende</span>
+            <h3>Qué mirar en el sistema escalonado</h3>
+            <ol class="steps">
+              <li><strong>Si aparece una contradicción <span class="math">0 = k</span> con <span class="math">k ≠ 0</span>, es incompatible.</strong> Por ejemplo, ninguna terna puede cumplir <span class="math">0 = 2</span>. En cuanto aparezca una igualdad así, puedes terminar.</li>
+              <li><strong>Si no hay contradicciones y hay tres pivotes, es compatible determinado.</strong> Es el caso de la sesión 1. La última ecuación fija <em>z</em>, la anterior fija <em>y</em> y la primera fija <em>x</em>.</li>
+              <li><strong>Si no hay contradicciones y hay menos de tres pivotes, es compatible indeterminado.</strong> Queda al menos una incógnita libre. Una fila <span class="math">0 = 0</span> se cumple siempre y no aporta una condición. Si al escalonar dos ecuaciones quedan iguales en ambos miembros, al restarlas aparece <span class="math">0 = 0</span>.</li>
+            </ol>
+          </article>
+
+          <article class="card method">
+            <span class="card-label">Procedimiento</span>
+            <h3>Cómo expresar las soluciones de un SCI</h3>
+            <ol class="steps">
+              <li>Localiza una incógnita cuya columna no tenga pivote. Esa incógnita es <strong>libre</strong>: puede tomar cualquier valor real.</li>
+              <li>Llámala <span class="math">t</span>. Por ejemplo, si <em>z</em> es libre, escribe <span class="math">z = t</span>, con <span class="math">t ∈ ℝ</span>.</li>
+              <li>Pasa al segundo miembro los términos con esa incógnita y resuelve las ecuaciones restantes de abajo arriba. Escribe la terna <span class="math">(x, y, z)</span> en función de <span class="math">t</span>. Si hay dos incógnitas libres, usa un parámetro para cada una.</li>
+            </ol>
+          </article>
+
+          <article class="card warning">
+            <span class="card-label">Comprueba</span>
+            <h3>Tres igualdades que se leen de manera distinta</h3>
+            <div class="summary-grid">
+              <div><strong>z = 0</strong><small>La incógnita z tiene un valor fijo: cero.</small></div>
+              <div><strong>0 = 0</strong><small>La ecuación es redundante. Revisa las demás filas antes de clasificar.</small></div>
+              <div><strong>0 = 2</strong><small>La ecuación es imposible. El sistema es incompatible.</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </details>
+
+    <details class="topic" id="practica-guiada" open>
+      <summary><span class="chapter-no">3</span><span class="summary-title"><strong>Tres ejemplos guiados</strong><span>Son los mismos sistemas representados en los dibujos.</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+      <div class="topic-body">
+        <p class="topic-intro">En los tres ejemplos se mantienen las dos primeras ecuaciones. Al cambiar únicamente la tercera, cambia lo que ocurre en el último escalón.</p>
+        <div class="cards">
+          <article class="card example">
+            <span class="card-label">Ejemplo resuelto · SCD</span>
+            <h3>El último escalón fija z</h3>
+            <div class="sys" role="group" aria-label="Sistema inicial">
+              <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+              <div class="sys-row"><span class="eq-tag">E₂</span><span>x − y + z = 1</span></div>
+              <div class="sys-row"><span class="eq-tag">E₃</span><span>2x + 5z = 7</span></div>
+            </div>
+            <ol class="worked-steps">
+              <li>
+                <strong>Elimina x en E₂</strong>
+                <p><span class="math">E₂ ← E₂ − E₁</span>. Al restar los dos miembros queda <span class="math">−2y = 1 − 3</span>.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>2x + 5z = 7</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elimina x en E₃</strong>
+                <p><span class="math">E₃ ← E₃ − 2·E₁</span>. Usa la primera ecuación y conserva la segunda tal como quedó.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>−2y + 3z = 1</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elimina y en E₃</strong>
+                <p><span class="math">E₃ ← E₃ − E₂</span>. Resta la segunda ecuación actualizada.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>3z = 3</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Despeja z en E₃</strong>
+                <p>Hay tres pivotes. Divide ambos miembros de la tercera ecuación entre 3.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>z = 1</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Despeja y en E₂</strong>
+                <p>Divide ambos miembros de la segunda ecuación entre −2.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>y = 1</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>z = 1</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Sustituye y y z en E₁</strong>
+                <p>La primera ecuación queda <span class="math">x + 1 + 1 = 3</span>. Al despejar, obtienes <span class="math">x = 1</span>.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x = 1</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>y = 1</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>z = 1</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Comprueba en el sistema inicial</strong>
+                <p>Sustituye la terna en las tres ecuaciones originales.</p>
+                <div class="sys" role="group" aria-label="Comprobación de las tres ecuaciones iniciales">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>1 + 1 + 1 = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>1 − 1 + 1 = 1</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>2·1 + 5·1 = 7</span></div>
+                </div>
+              </li>
+            </ol>
+            <p class="worked-answer"><strong>Compatible determinado.</strong> La única solución es <span class="math">(1, 1, 1)</span>.</p>
+          </article>
+
+          <article class="card example">
+            <span class="card-label">Ejemplo resuelto · SCI</span>
+            <h3>Dos filas iguales dejan una incógnita libre</h3>
+            <div class="sys" role="group" aria-label="Sistema inicial">
+              <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+              <div class="sys-row"><span class="eq-tag">E₂</span><span>x − y + z = 1</span></div>
+              <div class="sys-row"><span class="eq-tag">E₃</span><span>2x + 2z = 4</span></div>
+            </div>
+            <ol class="worked-steps">
+              <li>
+                <strong>Elimina x en E₂</strong>
+                <p><span class="math">E₂ ← E₂ − E₁</span>. Al restar los dos miembros queda <span class="math">−2y = 1 − 3</span>.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>2x + 2z = 4</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elimina x en E₃</strong>
+                <p><span class="math">E₃ ← E₃ − 2·E₁</span>. Usa la primera ecuación y conserva la segunda tal como quedó.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>−2y = −2</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elimina y en E₃</strong>
+                <p><span class="math">E₃ ← E₃ − E₂</span>. Resta la segunda ecuación actualizada.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>0 = 0</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elige el parámetro</strong>
+                <p>La tercera fila se cumple siempre y hay pivotes en <em>x</em> e <em>y</em>. Toma <span class="math">z = t</span>, con <span class="math">t ∈ ℝ</span>, y pasa ese término al segundo miembro de E₁.</p>
+                <div class="sys" role="group" aria-label="Sistema para cada valor del parámetro">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y = 3 − t</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>0 = 0</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Despeja y en E₂</strong>
+                <p>Divide ambos miembros de la segunda ecuación entre −2.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y = 3 − t</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>y = 1</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>0 = 0</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Sustituye y en E₁</strong>
+                <p>La primera ecuación queda <span class="math">x + 1 = 3 − t</span>. Al despejar, obtienes <span class="math">x = 2 − t</span>.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x = 2 − t</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>y = 1</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>0 = 0</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Comprueba en el sistema inicial</strong>
+                <p>Sustituye <span class="math">(2 − t, 1, t)</span> en las tres ecuaciones originales. Las tres igualdades se cumplen para cualquier <span class="math">t ∈ ℝ</span>.</p>
+                <div class="sys" role="group" aria-label="Comprobación de las tres ecuaciones iniciales">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>(2 − t) + 1 + t = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>(2 − t) − 1 + t = 1</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>2(2 − t) + 2t = 4</span></div>
+                </div>
+              </li>
+            </ol>
+            <p class="worked-answer"><strong>Compatible indeterminado.</strong> Todas las soluciones son <span class="math">(2 − t, 1, t)</span>, con <span class="math">t ∈ ℝ</span>. Al variar <em>t</em> recorres la recta común.</p>
+          </article>
+
+          <article class="card example">
+            <span class="card-label">Ejemplo resuelto · SI</span>
+            <h3>Los mismos coeficientes exigen resultados distintos</h3>
+            <div class="sys" role="group" aria-label="Sistema inicial">
+              <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+              <div class="sys-row"><span class="eq-tag">E₂</span><span>x − y + z = 1</span></div>
+              <div class="sys-row"><span class="eq-tag">E₃</span><span>2x + 2z = 6</span></div>
+            </div>
+            <ol class="worked-steps">
+              <li>
+                <strong>Elimina x en E₂</strong>
+                <p><span class="math">E₂ ← E₂ − E₁</span>. Al restar los dos miembros queda <span class="math">−2y = 1 − 3</span>.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span><span class="op-note">Actualizada</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>2x + 2z = 6</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elimina x en E₃</strong>
+                <p><span class="math">E₃ ← E₃ − 2·E₁</span>. Usa la primera ecuación y conserva la segunda tal como quedó.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>−2y = 0</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+              <li>
+                <strong>Elimina y en E₃</strong>
+                <p><span class="math">E₃ ← E₃ − E₂</span>. Resta la segunda ecuación actualizada.</p>
+                <div class="sys" role="group" aria-label="Sistema completo tras este paso">
+                  <div class="sys-row"><span class="eq-tag">E₁</span><span>x + y + z = 3</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₂</span><span>−2y = −2</span></div>
+                  <div class="sys-row"><span class="eq-tag">E₃</span><span>0 = 2</span><span class="op-note">Actualizada</span></div>
+                </div>
+              </li>
+            </ol>
+            <p class="worked-answer"><strong>Incompatible.</strong> La tercera ecuación exige <span class="math">0 = 2</span>, así que el sistema no tiene solución.</p>
+          </article>
+        </div>
+      </div>
+    </details>
+
+    <details class="topic" id="practica" open>
+      <summary><span class="chapter-no">✓</span><span class="summary-title"><strong>Autocomprobación</strong><span>Responde y pulsa «Comprobar».</span></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+      <div class="topic-body">
+        <div class="quiz-content">
+          <article class="question" id="q2_1" data-answer="2">
+            <p>1. Tres planos se cortan dos a dos, pero las tres rectas de corte son paralelas y distintas. ¿Qué tipo de sistema es?</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2_1" value="0"> Compatible determinado.</label>
+              <label class="option"><input type="radio" name="q2_1" value="1"> Compatible indeterminado.</label>
+              <label class="option"><input type="radio" name="q2_1" value="2"> Incompatible.</label>
+            </div>
+            <button class="check-one" type="button">Comprobar</button>
+            <div class="feedback" aria-live="polite">Para ser solución, el punto debe pertenecer a los tres planos a la vez.</div>
+          </article>
+          <article class="question" id="q2_2" data-answer="0">
+            <p>2. Tras escalonar quedan x + y − z = 3, 2y = 4 y 0 = 0. ¿Cuál es la solución general?</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2_2" value="0"> (1 + t, 2, t), con t real.</label>
+              <label class="option"><input type="radio" name="q2_2" value="1"> (1, 2, 0) como única solución.</label>
+              <label class="option"><input type="radio" name="q2_2" value="2"> No hay solución.</label>
+            </div>
+            <button class="check-one" type="button">Comprobar</button>
+            <div class="feedback" aria-live="polite">z es libre. Si z = t, entonces y = 2 y x = 1 + t.</div>
+          </article>
+          <article class="question" id="q2_3" data-answer="1">
+            <p>3. Tras escalonar, aparece 4z = 0 y hay pivotes también en x e y. ¿Qué puedes concluir?</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2_3" value="0"> El sistema es incompatible.</label>
+              <label class="option"><input type="radio" name="q2_3" value="1"> El sistema tiene una solución y z vale 0.</label>
+              <label class="option"><input type="radio" name="q2_3" value="2"> z es una incógnita libre.</label>
+            </div>
+            <button class="check-one" type="button">Comprobar</button>
+            <div class="feedback" aria-live="polite">4z = 0 fija un valor concreto, z = 0. Con tres pivotes el sistema tiene una única solución.</div>
+          </article>
+        </div>
+      </div>
+    </details>
+
+    <div class="session-navigation">
+      <a class="page-nav" href="01_sesion_01_sistemas_escalonados_operaciones_elementales.html">← Sesión anterior</a>
+      <a class="page-nav primary" href="03_sesion_03_logistica_transporte.html">Siguiente sesión →</a>
+    </div>
+
+    <footer class="app-footer" aria-label="Créditos">
+      <div class="footer-meta">
+        <span>Creado por:</span>
+        <span class="footer-highlight">David Rodríguez Vicente</span>
+        <span class="footer-separator">|</span>
+        <span>Licencia:</span>
+        <a class="footer-highlight" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+      </div>
+    </footer>
+  </main>
+  <script>(()=>{const body=document.body,toggle=document.getElementById('nav-toggle'),scrim=document.getElementById('scrim'),desktop=()=>matchMedia('(min-width:821px)').matches;function setNav(open){if(desktop()){body.classList.toggle('nav-collapsed',!open);body.classList.remove('nav-open')}else{body.classList.toggle('nav-open',open);body.classList.remove('nav-collapsed')}toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Ocultar el índice':'Mostrar el índice')}toggle.addEventListener('click',()=>setNav(toggle.getAttribute('aria-expanded')!=='true'));scrim.addEventListener('click',()=>setNav(false));document.getElementById('expand-side').addEventListener('click',()=>document.querySelectorAll('details.topic').forEach(x=>x.open=true));document.getElementById('collapse-side').addEventListener('click',()=>document.querySelectorAll('details.topic').forEach(x=>x.open=false));document.querySelectorAll('.question').forEach(q=>q.querySelector('button').addEventListener('click',()=>{const a=q.querySelector('input:checked');q.classList.remove('correct','incorrect');const feedback=q.querySelector('.feedback');if(!q.dataset.explanation)q.dataset.explanation=feedback.textContent;if(!a){q.classList.add('incorrect');feedback.textContent='Elige una opción e inténtalo de nuevo.'}else{const ok=a.value===q.dataset.answer;q.classList.add(ok?'correct':'incorrect');feedback.textContent=(ok?'Correcto. ':'Revisa: ')+q.dataset.explanation}}));document.querySelectorAll('#toc a').forEach(link=>link.addEventListener('click',()=>{const target=document.querySelector(link.getAttribute('href'));if(target&&target.tagName==='DETAILS')target.open=true;if(!desktop())setNav(false)}));window.addEventListener('resize',()=>setNav(desktop()));setNav(desktop())})();</script>
+</body></html>
